@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router'
 import { MobileDrawer } from './MobileDrawer'
+import { PageFallback } from './PageFallback'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 
@@ -16,7 +17,9 @@ export function DashboardLayout() {
 
       <main className="px-4 pb-10 pt-20 md:ml-64 md:px-6">
         <div className="mx-auto max-w-7xl">
-          <Outlet />
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
     </div>
