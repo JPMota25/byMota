@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import Dialog from '@mui/material/Dialog'
 import IconButton from '@mui/material/IconButton'
 import Typography from '@mui/material/Typography'
@@ -9,6 +8,7 @@ import CodeRounded from '@mui/icons-material/CodeRounded'
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded'
 import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded'
 import ScienceOutlined from '@mui/icons-material/ScienceOutlined'
+import { ChipList } from '../../../../shared/components/ChipList'
 import { DashboardCard } from '../../../../shared/components/DashboardCard'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import type { Project } from '../types'
@@ -20,11 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <DashboardCard title={project.name} icon={ScienceOutlined}>
       <Typography className="text-sm text-muted">{l(project.description)}</Typography>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {project.stack.map((item) => (
-          <Chip key={item} label={item} variant="outlined" className="border-line font-mono text-xs text-muted" />
-        ))}
-      </div>
+      <ChipList items={project.stack} tone="muted" isMono className="mt-3" />
 
       <div className="mt-5 flex flex-wrap gap-2">
         {project.embeddable && project.demoUrl && (

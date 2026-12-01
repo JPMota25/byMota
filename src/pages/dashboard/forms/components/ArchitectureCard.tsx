@@ -3,6 +3,7 @@ import Typography from '@mui/material/Typography'
 import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined'
 import EastRounded from '@mui/icons-material/EastRounded'
 import { DashboardCard } from '../../../../shared/components/DashboardCard'
+import { IconList } from '../../../../shared/components/IconList'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import { architecture } from '../data'
 
@@ -21,20 +22,15 @@ export function ArchitectureCard() {
               <Typography className="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-muted">
                 {String(index + 1).padStart(2, '0')} · {l(layer.title)}
               </Typography>
-              <ul className="flex flex-col gap-2">
-                {layer.nodes.map((node) => {
-                  const Icon = node.icon
-                  return (
-                    <li key={node.label} className="flex items-center gap-2.5 rounded-md bg-fg/[0.04] px-2.5 py-2">
-                      <Icon fontSize="small" className="text-primary" />
-                      <div className="min-w-0">
-                        <Typography className="truncate text-sm font-medium text-fg">{node.label}</Typography>
-                        <Typography className="truncate text-xs text-muted">{l(node.detail)}</Typography>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ul>
+              <IconList
+                variant="node"
+                items={layer.nodes.map((node) => ({
+                  id: node.label,
+                  icon: node.icon,
+                  title: node.label,
+                  description: l(node.detail),
+                }))}
+              />
             </div>
             {index < architecture.length - 1 && (
               <EastRounded aria-hidden className="mx-auto shrink-0 rotate-90 self-center text-muted lg:rotate-0" />

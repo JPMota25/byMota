@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 import Avatar from '@mui/material/Avatar'
 import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import Typography from '@mui/material/Typography'
 import PersonOutlined from '@mui/icons-material/PersonOutlined'
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded'
+import { ChipList } from '../../../../shared/components/ChipList'
 import { DashboardCard } from '../../../../shared/components/DashboardCard'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import { profile } from '../data'
@@ -28,11 +28,7 @@ export function ProfileCard() {
           </Typography>
           <Typography className="mt-0.5 text-sm font-medium text-primary">{l(profile.role)}</Typography>
           <Typography className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{l(profile.summary)}</Typography>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {profile.focus.map((item) => (
-              <Chip key={item} label={item} variant="outlined" className="border-line font-mono text-xs text-fg" />
-            ))}
-          </div>
+          <ChipList items={profile.focus} isMono className="mt-4" />
           <Button
             component={Link}
             to={{ hash: '#contact' }}
