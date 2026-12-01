@@ -29,7 +29,7 @@ src/
 ├── shared/
 │   ├── components/     # reusable UI (layout/ holds the app shell)
 │   ├── constants/
-│   ├── i18n/       # pt/ and en/: one file per page (dashboard.ts, labs.ts...) + layout.ts
+│   ├── i18n/           # pt/ and en/: one file per page (dashboard.ts, labs.ts...) + layout.ts
 │   └── theme/
 └── test/               # test setup and helpers
 ```
@@ -56,7 +56,7 @@ src/
 
 - Named exports everywhere; `export default` only for page components (loaded with `React.lazy`).
 - Styling with Tailwind classes only: no `sx`, `styled` or per-component CSS. MUI styles live in `@layer mui`, so Tailwind wins without `!important`.
-- Shared components expose visual options through a typed `variant`/`tone` prop mapped to class strings, not a free `className`.
+- Shared components expose visual options through a typed `variant`/`tone` prop mapped to class strings. A `className` prop, when present, is for outer spacing only (`mt-3`), never for restyling.
 - No hardcoded UI text. Translations live in `src/shared/i18n/pt/` and `en/`, one file per page named after it (`dashboard.ts`, `labs.ts`, `notFound.ts`) plus `layout.ts` for the app shell; each folder's `index.ts` assembles the dictionary. `pt/` is the source of truth and every `en/` file is typed from it (`Dictionary['dashboard']`). A new page gets a new file in both folders. Resolve page content with `l(...)` from `useLocale()`.
 - Security: external links use `ExternalLink` or `rel="noopener noreferrer"`; URLs are validated (`https:` only) before becoming an `href` or iframe `src`; no inline scripts (CSP in `vercel.json`).
 

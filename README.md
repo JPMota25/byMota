@@ -72,6 +72,8 @@ Acesse 👉 http://localhost:5173
 | `pnpm build` | 🏗️ Checagem de tipos + build de produção em `dist/` |
 | `pnpm preview` | 👀 Serve o build localmente |
 | `pnpm lint` | 🧹 ESLint |
+| `pnpm test` | 🧪 Testes (Vitest + Testing Library) |
+| `pnpm test:watch` | 👀 Testes em modo watch |
 
 ## 🔀 Fluxo de branches
 
@@ -100,6 +102,7 @@ src/
 ├── main.tsx                  # Providers (MUI, tema, idioma) + RouterProvider
 ├── router/
 │   ├── index.tsx             # Definição das rotas
+│   ├── lazyPages.ts          # Páginas carregadas sob demanda (React.lazy)
 │   └── routes.ts             # Paths e itens do menu lateral
 ├── pages/
 │   ├── dashboard/
@@ -112,7 +115,8 @@ src/
 │   ├── labs/                 # Mesmo padrão: index.tsx + forms/
 │   └── not-found/
 └── shared/
-    ├── components/           # Componentes genéricos (DashboardCard, StatTile, layout...)
+    ├── components/           # Componentes genéricos (DashboardCard, ChipList, IconList, Timeline...)
+    │   └── layout/           # Shell do app: Sidebar, MobileDrawer, Topbar, Breadcrumb
     ├── constants/            # Links pessoais
     ├── i18n/                 # pt/ e en/ (um arquivo por página), LocaleProvider, useLocale
     └── theme/                # Tema MUI + tailwind.css
@@ -123,6 +127,7 @@ src/
 ## 🎨 Estilização
 
 - ✅ Toda a estilização usa **classes Tailwind** (`className`). O projeto não usa `sx`, `styled` nem CSS por componente.
+- 🃏 O `DashboardCard` tem variantes tipadas: `default`, `highlight` (card principal da página) e `compact` (cards laterais menores). Use `variant` em vez de classes soltas.
 - 📄 O único arquivo CSS é `src/shared/theme/tailwind.css`.
 - 🥇 O MUI injeta seus estilos na camada `@layer mui`, abaixo de `utilities`. Por isso as classes Tailwind **sempre têm prioridade**, sem `!important`.
 - 🎯 As cores do Tailwind apontam para as variáveis CSS do tema MUI, então o dark mode troca os dois juntos:
