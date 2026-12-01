@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import DashboardPage from '../pages/dashboard'
 import LabsPage from '../pages/labs'
 import NotFoundPage from '../pages/not-found'
-import { DashboardLayout } from '../shared/components/DashboardLayout'
+import { DashboardLayout } from '../shared/components/layout/DashboardLayout'
 import { paths } from './routes'
 
 export const router = createBrowserRouter([
