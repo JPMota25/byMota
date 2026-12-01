@@ -80,7 +80,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-/** Shell do app: sidebar fixa (desktop) / temporária (mobile) + topbar. */
+/** App shell: permanent sidebar (desktop) / temporary drawer (mobile) + top bar. */
 export function DashboardLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { t } = useLocale()

@@ -14,11 +14,11 @@ export const paths = {
 } as const
 
 export interface NavItem {
-  /** Chave do label em t.nav */
+  /** Label key in t.nav */
   labelKey: keyof Dictionary['nav']
   icon: SvgIconComponent
   path: string
-  /** Âncora dentro da página (id do card). */
+  /** Anchor inside the page (card id). */
   hash?: string
   soon?: boolean
 }

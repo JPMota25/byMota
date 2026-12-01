@@ -6,7 +6,7 @@ import { DashboardCard } from '../../../../shared/components/DashboardCard'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import { architecture } from '../data'
 
-/** Diagrama em camadas do ERP: dispositivos → serviços → mensageria → dados. */
+/** Layered ERP diagram: devices → services → messaging → data. */
 export function ArchitectureCard() {
   const { t, l } = useLocale()
 

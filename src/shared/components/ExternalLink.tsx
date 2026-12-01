@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes } from 'react'
 
-/** Link externo seguro: sempre nova aba com noopener/noreferrer (OWASP: reverse tabnabbing). */
+/** Safe external link: always a new tab with noopener/noreferrer (OWASP: reverse tabnabbing). */
 export function ExternalLink({ className = '', ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a

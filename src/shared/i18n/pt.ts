@@ -1,4 +1,4 @@
-/** Dicionário fonte. en.ts é tipado a partir deste: chave faltando = erro de compilação. */
+/** Source dictionary. en.ts is typed from it: a missing key is a compile error. */
 export const pt = {
   nav: {
     section: 'Navegação',

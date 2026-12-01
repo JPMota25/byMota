@@ -1,4 +1,4 @@
-// Aplica o tema salvo antes do React montar (evita flash). Arquivo externo para respeitar a CSP (sem inline script).
+// Applies the saved theme before React mounts (avoids a flash). External file to comply with the CSP (no inline script).
 ;(function () {
   try {
     var mode = localStorage.getItem('mui-mode')
@@ -12,6 +12,6 @@
     root.classList.remove('light', 'dark')
     root.classList.add(scheme)
   } catch (e) {
-    /* storage bloqueado: mantém dark */
+    /* storage blocked: keep dark */
   }
 })()

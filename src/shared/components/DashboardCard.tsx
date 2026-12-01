@@ -6,15 +6,15 @@ import type { ReactNode } from 'react'
 interface DashboardCardProps {
   title?: string
   icon?: SvgIconComponent
-  /** Elemento à direita do header (chip, botão...). */
+  /** Element on the right side of the header (chip, button...). */
   action?: ReactNode
-  /** Usado como âncora de navegação. */
+  /** Used as a navigation anchor. */
   id?: string
   className?: string
   children: ReactNode
 }
 
-/** Card base de todo o dashboard: header uniforme + corpo. */
+/** Base card for the whole dashboard: uniform header + body. */
 export function DashboardCard({ title, icon: Icon, action, id, className = '', children }: DashboardCardProps) {
   return (
     <Card

@@ -1,6 +1,6 @@
 import type { Project } from './types'
 
-/** Aceita apenas URLs https (evita javascript:, data: etc. em href/src). */
+/** Accepts https URLs only (blocks javascript:, data:, etc. in href/src). */
 export function isSafeUrl(value: string | undefined): value is string {
   if (!value) return false
   try {
@@ -17,11 +17,11 @@ export function isValidProject(project: Project): boolean {
   return hasText && urlsOk && embedOk
 }
 
-/** Filtra projetos inválidos e avisa no console em dev. */
+/** Drops invalid projects and warns in the console during development. */
 export function getValidProjects(items: Project[]): Project[] {
   return items.filter((project) => {
     const valid = isValidProject(project)
-    if (!valid && import.meta.env.DEV) console.warn(`[labs] projeto inválido ignorado: ${project.id}`)
+    if (!valid && import.meta.env.DEV) console.warn(`[labs] invalid project skipped: ${project.id}`)
     return valid
   })
 }
