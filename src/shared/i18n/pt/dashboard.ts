@@ -1,0 +1,18 @@
+export const dashboard = {
+  profileTitle: 'Perfil',
+  statusTitle: 'Status',
+  available: 'Disponível para oportunidades',
+  location: 'Localização',
+  timezone: 'Fuso horário',
+  languages: 'Idiomas',
+  contactCta: 'Entrar em contato',
+  architectureTitle: 'Arquitetura que mantenho em produção',
+  architectureHint: 'Fluxo simplificado do ERP: dos dispositivos físicos até o banco, com filas e jobs agendados.',
+  modulesTitle: 'Módulos do ERP que desenvolvo',
+  stackTitle: 'Stack',
+  experienceTitle: 'Experiência',
+  current: 'Atual',
+  principlesTitle: 'Princípios',
+  contactTitle: 'Contato',
+  contactText: 'Aberto a conversas sobre back end, arquitetura de sistemas e produtos usados o dia todo.',
+}

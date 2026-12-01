@@ -5,7 +5,7 @@ Portfolio built as a dashboard: React 19 + TypeScript + Vite + MUI + Tailwind, m
 ## Language
 
 - **English** for code, identifiers, comments, commit messages, branch names, PR titles/descriptions and issues.
-- Exceptions: `README.md` (Portuguese) and UI copy (`src/shared/i18n/pt.ts` / `en.ts` and the `{ pt, en }` fields in `data.ts` files).
+- Exceptions: `README.md` (Portuguese) and UI copy (`src/shared/i18n/pt/` / `en/` and the `{ pt, en }` fields in `data.ts` files).
 
 ## Git
 
@@ -29,7 +29,7 @@ src/
 ├── shared/
 │   ├── components/     # reusable UI (layout/ holds the app shell)
 │   ├── constants/
-│   ├── i18n/
+│   ├── i18n/       # pt/ and en/: one file per page (dashboard.ts, labs.ts...) + layout.ts
 │   └── theme/
 └── test/               # test setup and helpers
 ```
@@ -57,7 +57,7 @@ src/
 - Named exports everywhere; `export default` only for page components (loaded with `React.lazy`).
 - Styling with Tailwind classes only: no `sx`, `styled` or per-component CSS. MUI styles live in `@layer mui`, so Tailwind wins without `!important`.
 - Shared components expose visual options through a typed `variant`/`tone` prop mapped to class strings, not a free `className`.
-- No hardcoded UI text: add keys to `pt.ts` (source of truth, `en.ts` is typed from it) and resolve content with `l(...)` from `useLocale()`.
+- No hardcoded UI text. Translations live in `src/shared/i18n/pt/` and `en/`, one file per page named after it (`dashboard.ts`, `labs.ts`, `notFound.ts`) plus `layout.ts` for the app shell; each folder's `index.ts` assembles the dictionary. `pt/` is the source of truth and every `en/` file is typed from it (`Dictionary['dashboard']`). A new page gets a new file in both folders. Resolve page content with `l(...)` from `useLocale()`.
 - Security: external links use `ExternalLink` or `rel="noopener noreferrer"`; URLs are validated (`https:` only) before becoming an `href` or iframe `src`; no inline scripts (CSP in `vercel.json`).
 
 ## Before committing

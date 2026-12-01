@@ -114,7 +114,7 @@ src/
 └── shared/
     ├── components/           # Componentes genéricos (DashboardCard, StatTile, layout...)
     ├── constants/            # Links pessoais
-    ├── i18n/                 # Dicionários pt/en, LocaleProvider, useLocale
+    ├── i18n/                 # pt/ e en/ (um arquivo por página), LocaleProvider, useLocale
     └── theme/                # Tema MUI + tailwind.css
 ```
 
@@ -136,7 +136,7 @@ src/
 
 ## 🌐 Internacionalização
 
-- 📖 Os textos da interface ficam em `src/shared/i18n/pt.ts` e `en.ts`. O `en.ts` é tipado a partir do `pt.ts`, então uma chave sem tradução **gera erro de compilação**.
+- 📖 Os textos da interface ficam em `src/shared/i18n/pt/` e `en/`, com **um arquivo por página** (`dashboard.ts`, `labs.ts`, `notFound.ts`) e `layout.ts` para sidebar e topbar. Cada arquivo de `en/` é tipado a partir do equivalente em `pt/`, então uma chave sem tradução **gera erro de compilação**.
 - 🧾 O conteúdo das páginas usa `{ pt, en }` em cada campo, resolvido com `l(...)` do hook `useLocale()`.
 - 💾 O idioma inicial vem do `localStorage` ou, na primeira visita, do idioma do navegador.
 
