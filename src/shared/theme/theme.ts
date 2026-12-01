@@ -1,9 +1,9 @@
 import { createTheme } from '@mui/material/styles'
 
 /**
- * Paleta e comportamento padrão dos componentes.
- * Estilização visual fica nas classes Tailwind (ver tailwind.css);
- * aqui só cores, tipografia e defaultProps.
+ * Palette and default component behavior.
+ * Visual styling lives in Tailwind classes (see tailwind.css);
+ * this file only holds colors, typography and defaultProps.
  */
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: 'class' },

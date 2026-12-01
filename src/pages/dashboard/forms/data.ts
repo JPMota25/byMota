@@ -19,7 +19,7 @@ import ViewModuleOutlined from '@mui/icons-material/ViewModuleOutlined'
 import WorkHistoryOutlined from '@mui/icons-material/WorkHistoryOutlined'
 import type { ArchLayer, ErpModule, Experience, Principle, Profile, SkillGroup, Stat } from './types'
 
-// Conteúdo da tela (textos em { pt, en }).
+// Page content (texts as { pt, en }).
 
 export const profile: Profile = {
   name: 'JP Mota',

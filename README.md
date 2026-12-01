@@ -72,6 +72,8 @@ Acesse 👉 http://localhost:5173
 | `pnpm build` | 🏗️ Checagem de tipos + build de produção em `dist/` |
 | `pnpm preview` | 👀 Serve o build localmente |
 | `pnpm lint` | 🧹 ESLint |
+| `pnpm test` | 🧪 Testes (Vitest + Testing Library) |
+| `pnpm test:watch` | 👀 Testes em modo watch |
 
 ## 🔀 Fluxo de branches
 
@@ -81,17 +83,17 @@ O repositório segue um **Git Workflow** baseado em releases. Por ser um projeto
 | --- | --- | --- | --- |
 | 🌳 `main` | — | — | código em produção |
 | 📦 `release/x.y.z` | `main` | `main` (com tag `vx.y.z`) | `release/0.2.0` |
-| ✨ `feat/<descricao>` | `release/x.y.z` | `release/x.y.z` | `feat/paleta-tema-claro` |
-| 🐛 `bugfix/<descricao>` | `main` | `main` + release aberta | `bugfix/flash-tema-mobile` |
+| ✨ `feat/<description>` | `release/x.y.z` | `release/x.y.z` | `feat/light-theme-palette` |
+| 🐛 `bugfix/<description>` | `main` | `main` + release aberta | `bugfix/theme-flash-mobile` |
 
 **Ciclo de uma entrega:**
 
 1. Crie a release a partir da `main`: `git switch -c release/0.2.0 main`
-2. Cada feature sai da release e volta para ela via PR: `git switch -c feat/paleta-tema-claro release/0.2.0`
+2. Cada feature sai da release e volta para ela via PR: `git switch -c feat/light-theme-palette release/0.2.0`
 3. Com a release pronta, abra PR de `release/x.y.z` → `main`, faça o merge e crie a tag `vx.y.z`.
 4. Correções em produção saem da `main` (`bugfix/...`), voltam para a `main` e são levadas também para a release em andamento, para não se perderem.
 
-📌 Nomes de branch em minúsculas e com hífens. Commits seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`...).
+📌 Nomes de branch, commits, PRs, issues, código e comentários ficam **em inglês**. Branches em minúsculas e com hífens; commits seguem o [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`...). As convenções completas (nomes, pastas, exports) estão no [`CLAUDE.md`](CLAUDE.md).
 
 ## 🗂️ Estrutura de pastas
 
@@ -100,6 +102,7 @@ src/
 ├── main.tsx                  # Providers (MUI, tema, idioma) + RouterProvider
 ├── router/
 │   ├── index.tsx             # Definição das rotas
+│   ├── lazyPages.ts          # Páginas carregadas sob demanda (React.lazy)
 │   └── routes.ts             # Paths e itens do menu lateral
 ├── pages/
 │   ├── dashboard/
@@ -112,9 +115,10 @@ src/
 │   ├── labs/                 # Mesmo padrão: index.tsx + forms/
 │   └── not-found/
 └── shared/
-    ├── components/           # Componentes genéricos (DashboardCard, StatTile, layout...)
+    ├── components/           # Componentes genéricos (DashboardCard, ChipList, IconList, Timeline...)
+    │   └── layout/           # Shell do app: Sidebar, MobileDrawer, Topbar, Breadcrumb
     ├── constants/            # Links pessoais
-    ├── i18n/                 # Dicionários pt/en, LocaleProvider, useLocale
+    ├── i18n/                 # pt/ e en/ (um arquivo por página), LocaleProvider, useLocale
     └── theme/                # Tema MUI + tailwind.css
 ```
 
@@ -123,6 +127,7 @@ src/
 ## 🎨 Estilização
 
 - ✅ Toda a estilização usa **classes Tailwind** (`className`). O projeto não usa `sx`, `styled` nem CSS por componente.
+- 🃏 O `DashboardCard` tem variantes tipadas: `default`, `highlight` (card principal da página) e `compact` (cards laterais menores). Use `variant` em vez de classes soltas.
 - 📄 O único arquivo CSS é `src/shared/theme/tailwind.css`.
 - 🥇 O MUI injeta seus estilos na camada `@layer mui`, abaixo de `utilities`. Por isso as classes Tailwind **sempre têm prioridade**, sem `!important`.
 - 🎯 As cores do Tailwind apontam para as variáveis CSS do tema MUI, então o dark mode troca os dois juntos:
@@ -136,7 +141,7 @@ src/
 
 ## 🌐 Internacionalização
 
-- 📖 Os textos da interface ficam em `src/shared/i18n/pt.ts` e `en.ts`. O `en.ts` é tipado a partir do `pt.ts`, então uma chave sem tradução **gera erro de compilação**.
+- 📖 Os textos da interface ficam em `src/shared/i18n/pt/` e `en/`, com **um arquivo por página** (`dashboard.ts`, `labs.ts`, `notFound.ts`) e `layout.ts` para sidebar e topbar. Cada arquivo de `en/` é tipado a partir do equivalente em `pt/`, então uma chave sem tradução **gera erro de compilação**.
 - 🧾 O conteúdo das páginas usa `{ pt, en }` em cada campo, resolvido com `l(...)` do hook `useLocale()`.
 - 💾 O idioma inicial vem do `localStorage` ou, na primeira visita, do idioma do navegador.
 

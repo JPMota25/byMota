@@ -1,15 +1,15 @@
 import type { Project } from './types'
 
 /**
- * Projetos exibidos em /labs. Adicionar um item aqui já o coloca na listagem.
- * Exemplo:
+ * Projects shown on /labs. Adding an item here is enough to list it.
+ * Example:
  * {
  *   id: 'access-control',
  *   name: 'Access Control Demo',
  *   description: { pt: '...', en: '...' },
  *   stack: ['.NET', 'React', 'RabbitMQ'],
  *   repoUrl: 'https://github.com/JPMota25/...',
- *   demoUrl: 'https://demo.exemplo.com',
+ *   demoUrl: 'https://demo.example.com',
  *   embeddable: true,
  * }
  */

@@ -3,14 +3,14 @@ import type { Dictionary } from './pt'
 
 export type Locale = 'pt' | 'en'
 
-/** Texto de conteúdo traduzido (usado nos data.ts das páginas). */
+/** Translated content text (used in the pages' data.ts files). */
 export type Localized = Record<Locale, string>
 
 export interface LocaleContextValue {
   locale: Locale
   setLocale: (locale: Locale) => void
   t: Dictionary
-  /** Resolve um campo { pt, en } para o idioma atual. */
+  /** Resolves a { pt, en } field to the current locale. */
   l: (value: Localized) => string
 }
 

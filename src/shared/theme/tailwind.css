@@ -1,15 +1,15 @@
 /*
- * Único arquivo CSS do projeto: entrada do Tailwind v4.
- * A layer "mui" fica entre base e utilities, então as classes Tailwind
- * sempre vencem os estilos padrão do MUI sem precisar de !important.
+ * The project's only CSS file: Tailwind v4 entry point.
+ * The "mui" layer sits between base and utilities, so Tailwind classes
+ * always win over MUI default styles without !important.
  */
 @layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
-/* MUI aplica .dark/.light no <html> (colorSchemeSelector: 'class') */
+/* MUI sets .dark/.light on <html> (colorSchemeSelector: 'class') */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens apontam para as CSS vars do MUI: uma única fonte de verdade de cores */
+/* Tokens point to MUI CSS vars: a single source of truth for colors */
 @theme inline {
   --color-bg: var(--mui-palette-background-default);
   --color-surface: var(--mui-palette-background-paper);

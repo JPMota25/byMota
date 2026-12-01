@@ -11,7 +11,7 @@ function readInitialLocale(): Locale {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'pt' || saved === 'en') return saved
   } catch {
-    /* storage bloqueado: cai no idioma do navegador */
+    /* storage blocked: fall back to the browser language */
   }
   return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
 }
@@ -28,7 +28,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
-      /* ignora */
+      /* ignore */
     }
   }
 
