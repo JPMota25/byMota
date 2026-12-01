@@ -14,7 +14,7 @@ export function PrinciplesCard() {
   }))
 
   return (
-    <DashboardCard title={t.dashboard.principlesTitle} icon={VerifiedOutlined}>
+    <DashboardCard title={t.dashboard.principlesTitle} icon={VerifiedOutlined} variant="compact">
       <IconList items={items} variant="plain" />
     </DashboardCard>
   )

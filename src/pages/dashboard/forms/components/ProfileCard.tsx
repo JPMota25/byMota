@@ -18,7 +18,7 @@ export function ProfileCard() {
     .slice(0, 2)
 
   return (
-    <DashboardCard id="overview" title={t.dashboard.profileTitle} icon={PersonOutlined}>
+    <DashboardCard id="overview" title={t.dashboard.profileTitle} icon={PersonOutlined} variant="highlight">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
         {/* TODO: replace with a photo (src="/avatar.webp") */}
         <Avatar className="size-16 bg-primary/15 font-mono text-xl font-semibold text-primary">{initials}</Avatar>
