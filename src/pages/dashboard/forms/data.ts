@@ -23,6 +23,8 @@ import type { ArchLayer, ErpModule, Experience, Principle, Profile, SkillGroup, 
 
 export const profile: Profile = {
   name: 'JP Mota',
+  // Gravatar (SHA-256 of the email); d=404 makes a missing photo fall back to initials
+  avatarUrl: 'https://gravatar.com/avatar/e84d460fe67377bf23bc97247f994eb0f7a428f6588090b5928767294c8d0e7e?s=192&d=404',
   role: { pt: 'Desenvolvedor Full Stack · foco em Back end', en: 'Full Stack Developer · Back end focused' },
   summary: {
     pt: 'Construo e mantenho um ERP para parques e hotéis usado o dia todo, todos os dias: microsserviços .NET com filas, jobs agendados e integração em tempo real com dispositivos físicos de alta disponibilidade. Cuido do sistema da arquitetura até o refinamento da experiência de quem opera.',
