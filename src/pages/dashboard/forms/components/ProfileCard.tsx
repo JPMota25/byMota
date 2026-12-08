@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import Avatar from '@mui/material/Avatar'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
@@ -17,6 +16,10 @@ export function ProfileCard() {
     .map((part) => part[0])
     .join('')
     .slice(0, 2)
+  // Scrolls directly instead of changing the URL hash, so repeated clicks keep working
+  const handleContactClick = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   const avatarSrc = profile.avatarUrl && isSafeUrl(profile.avatarUrl) ? profile.avatarUrl : undefined
 
   return (
@@ -40,8 +43,7 @@ export function ProfileCard() {
       <Typography className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{l(profile.summary)}</Typography>
       <ChipList items={profile.focus} isMono className="mt-4" />
       <Button
-        component={Link}
-        to={{ hash: '#contact' }}
+        onClick={handleContactClick}
         variant="contained"
         disableElevation
         endIcon={<ArrowForwardRounded />}
