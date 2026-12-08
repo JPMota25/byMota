@@ -1,21 +1,8 @@
 import type { Dictionary } from '../pt'
 
-/** App shell copy: sidebar navigation and top bar. */
-export const nav: Dictionary['nav'] = {
-  section: 'Navigation',
-  overview: 'Overview',
-  architecture: 'Architecture',
-  modules: 'ERP modules',
-  stack: 'Stack',
-  experience: 'Experience',
-  contact: 'Contact',
-  labs: 'Labs',
-  soon: 'soon',
-  openMenu: 'Open menu',
-}
-
+/** App shell copy: top bar. */
 export const topbar: Dictionary['topbar'] = {
-  dashboard: 'Dashboard',
+  home: 'Home',
   toggleTheme: 'Toggle theme',
   language: 'Language',
 }

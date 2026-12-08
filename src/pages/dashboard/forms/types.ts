@@ -3,6 +3,8 @@ import type { Localized } from '../../../shared/i18n/context'
 
 export interface Profile {
   name: string
+  /** Profile photo (https only); falls back to initials when empty or unavailable. */
+  avatarUrl?: string
   role: Localized
   summary: Localized
   focus: string[]

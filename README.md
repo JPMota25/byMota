@@ -30,12 +30,12 @@
 
 ## ✨ Funcionalidades
 
-- 📊 **Layout de dashboard**: sidebar, topbar com breadcrumb e grid de cards responsivo
+- 📊 **Layout de dashboard**: página única com topbar fixa e grid de cards responsivo
 - 🏗️ **Diagrama da arquitetura** do ERP que mantenho (dispositivos → serviços → RabbitMQ/Hangfire → dados)
 - 🧩 Cards de **perfil, status, métricas, módulos do ERP, stack, experiência, princípios e contato**
 - 🌗 **Tema dark/light** com troca instantânea e sem flash ao recarregar
 - 🇧🇷 🇺🇸 **PT/EN** com troca na topbar e idioma salvo no navegador
-- 📱 **Responsivo**: sidebar fixa no desktop e menu lateral no mobile
+- 📱 **Responsivo**: o grid de cards se reorganiza do celular ao desktop
 - 🧪 Página **Labs** com listagem dinâmica de projetos, pronta para demos em iframe
 
 ## 🧰 Stack
@@ -103,7 +103,7 @@ src/
 ├── router/
 │   ├── index.tsx             # Definição das rotas
 │   ├── lazyPages.ts          # Páginas carregadas sob demanda (React.lazy)
-│   └── routes.ts             # Paths e itens do menu lateral
+│   └── routes.ts             # Paths das páginas
 ├── pages/
 │   ├── dashboard/
 │   │   ├── index.tsx         # Só compõe a tela
@@ -116,7 +116,7 @@ src/
 │   └── not-found/
 └── shared/
     ├── components/           # Componentes genéricos (DashboardCard, ChipList, IconList, Timeline...)
-    │   └── layout/           # Shell do app: Sidebar, MobileDrawer, Topbar, Breadcrumb
+    │   └── layout/           # Shell do app: DashboardLayout e Topbar
     ├── constants/            # Links pessoais
     ├── i18n/                 # pt/ e en/ (um arquivo por página), LocaleProvider, useLocale
     └── theme/                # Tema MUI + tailwind.css
@@ -141,7 +141,7 @@ src/
 
 ## 🌐 Internacionalização
 
-- 📖 Os textos da interface ficam em `src/shared/i18n/pt/` e `en/`, com **um arquivo por página** (`dashboard.ts`, `labs.ts`, `notFound.ts`) e `layout.ts` para sidebar e topbar. Cada arquivo de `en/` é tipado a partir do equivalente em `pt/`, então uma chave sem tradução **gera erro de compilação**.
+- 📖 Os textos da interface ficam em `src/shared/i18n/pt/` e `en/`, com **um arquivo por página** (`dashboard.ts`, `labs.ts`, `notFound.ts`) e `layout.ts` para a topbar. Cada arquivo de `en/` é tipado a partir do equivalente em `pt/`, então uma chave sem tradução **gera erro de compilação**.
 - 🧾 O conteúdo das páginas usa `{ pt, en }` em cada campo, resolvido com `l(...)` do hook `useLocale()`.
 - 💾 O idioma inicial vem do `localStorage` ou, na primeira visita, do idioma do navegador.
 

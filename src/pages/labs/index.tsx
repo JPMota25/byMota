@@ -23,7 +23,7 @@ export default function LabsPage() {
       {items.length === 0 ? (
         <DashboardCard>
           <div className="flex flex-col items-center py-10 text-center">
-            <span className="mb-4 grid size-12 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="mb-4 grid size-12 place-items-center rounded-xl bg-fg/[0.05] text-muted">
               <ScienceOutlined />
             </span>
             <Typography className="text-lg font-semibold text-fg">{t.labs.emptyTitle}</Typography>

@@ -5,9 +5,9 @@ import { renderWithProviders } from '../../test/renderWithProviders'
 import { useLocale } from '../i18n/useLocale'
 import { LanguageToggle } from './LanguageToggle'
 
-function OverviewLabel() {
+function ThemeLabel() {
   const { t } = useLocale()
-  return <p>{t.nav.overview}</p>
+  return <p>{t.topbar.toggleTheme}</p>
 }
 
 describe('LanguageToggle', () => {
@@ -15,15 +15,15 @@ describe('LanguageToggle', () => {
     renderWithProviders(
       <>
         <LanguageToggle />
-        <OverviewLabel />
+        <ThemeLabel />
       </>,
       { locale: 'pt' },
     )
-    expect(screen.getByText('Visão geral')).toBeInTheDocument()
+    expect(screen.getByText('Alternar tema')).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'en' }))
 
-    expect(screen.getByText('Overview')).toBeInTheDocument()
+    expect(screen.getByText('Toggle theme')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'en' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

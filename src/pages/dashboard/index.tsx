@@ -14,7 +14,7 @@ import { StatusCard } from './forms/components/StatusCard'
 export default function DashboardPage() {
   const { hash } = useLocation()
 
-  // Anchor navigation coming from the sidebar
+  // Deep links to a card (e.g. /#contact)
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -18,7 +18,7 @@ export function LanguageToggle() {
         <ToggleButton
           key={code}
           value={code}
-          className="border-line px-2.5 py-1 font-mono text-xs uppercase text-muted [&.Mui-selected]:bg-primary/15 [&.Mui-selected]:text-primary"
+          className="border-line px-2.5 py-1 font-mono text-xs uppercase text-muted [&.Mui-selected]:bg-fg/10 [&.Mui-selected]:text-fg"
         >
           {code}
         </ToggleButton>

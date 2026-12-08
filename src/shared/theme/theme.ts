@@ -4,30 +4,33 @@ import { createTheme } from '@mui/material/styles'
  * Palette and default component behavior.
  * Visual styling lives in Tailwind classes (see tailwind.css);
  * this file only holds colors, typography and defaultProps.
+ *
+ * "Graphite and amber": warm neutrals and a single accent.
+ * Every text/background pair meets WCAG AA (4.5:1) in both schemes.
  */
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: 'class' },
   colorSchemes: {
     dark: {
       palette: {
-        primary: { main: '#38bdf8' },
-        secondary: { main: '#a78bfa' },
-        success: { main: '#22c55e' },
-        warning: { main: '#f59e0b' },
-        background: { default: '#0b0f14', paper: '#11161d' },
-        divider: 'rgba(148, 163, 184, 0.14)',
-        text: { primary: '#e5e7eb', secondary: '#94a3b8' },
+        primary: { main: '#e0a458', contrastText: '#14120f' },
+        secondary: { main: '#a39a8e' },
+        success: { main: '#8cbf72' },
+        warning: { main: '#e58a5c' },
+        background: { default: '#14120f', paper: '#1c1a16' },
+        divider: 'rgba(237, 232, 225, 0.09)',
+        text: { primary: '#ede8e1', secondary: '#a39a8e' },
       },
     },
     light: {
       palette: {
-        primary: { main: '#0284c7' },
-        secondary: { main: '#7c3aed' },
-        success: { main: '#16a34a' },
-        warning: { main: '#d97706' },
-        background: { default: '#f4f6f9', paper: '#ffffff' },
-        divider: 'rgba(15, 23, 42, 0.10)',
-        text: { primary: '#0f172a', secondary: '#475569' },
+        primary: { main: '#8f520c', contrastText: '#fdfcf9' },
+        secondary: { main: '#5e574d' },
+        success: { main: '#3d7a2a' },
+        warning: { main: '#b4471c' },
+        background: { default: '#f5f2ec', paper: '#fdfcf9' },
+        divider: 'rgba(28, 25, 21, 0.10)',
+        text: { primary: '#1c1915', secondary: '#5e574d' },
       },
     },
   },
