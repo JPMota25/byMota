@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { en } from './en'
 import { pt } from './pt'
 
-/** Flattens nested entries: { nav: { soon: 'x' } } → [['nav.soon', 'x']]. */
+/** Flattens nested entries: { topbar: { home: 'x' } } → [['topbar.home', 'x']]. */
 function entries(value: object, prefix = ''): [string, unknown][] {
   return Object.entries(value).flatMap(([key, child]): [string, unknown][] =>
     typeof child === 'object' && child !== null ? entries(child, `${prefix}${key}.`) : [[`${prefix}${key}`, child]],
