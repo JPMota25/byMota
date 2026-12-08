@@ -183,11 +183,33 @@ Boas práticas inspiradas no **OWASP**:
 
 ## ☁️ Deploy
 
-Deploy na **Vercel**:
+Deploy na **Vercel** (plano Hobby), em [bymota.vercel.app](https://bymota.vercel.app):
 
-1. Importe o repositório na Vercel. O preset **Vite** é detectado automaticamente.
-2. Build: `pnpm build` · Saída: `dist`
-3. O `vercel.json` já cuida do rewrite de SPA e dos headers de segurança.
+- 🌳 **Produção** a partir da `main`, com **preview** automático para cada PR (integração com o GitHub)
+- ⚙️ Preset **Vite** detectado automaticamente · Build: `pnpm build` · Saída: `dist`
+- 🛡️ O `vercel.json` cuida do rewrite de SPA e dos headers de segurança
+
+### Configurando do zero
+
+Pelo painel: **Add New → Project → Import** do repositório e **Deploy**. Pela CLI:
+
+```bash
+npm i -g vercel
+vercel login                 # aprova o acesso pelo navegador (funciona em outro dispositivo)
+vercel link --project bymota # cria/vincula o projeto (.vercel/ fica no .gitignore)
+vercel git connect           # produção na main + previews por PR
+```
+
+Para deploy manual: `vercel` gera um preview e `vercel --prod` publica em produção.
+
+### Conferindo em produção
+
+```bash
+curl -I https://bymota.vercel.app                  # headers de segurança
+curl -o /dev/null -w "%{http_code}" https://bymota.vercel.app/qualquer-rota  # 200 = rewrite de SPA
+```
+
+⚠️ As fontes são emitidas como arquivos (`assetsInlineLimit` no `vite.config.ts`): fontes embutidas como `data:` seriam bloqueadas pelo `font-src 'self'` da CSP.
 
 ---
 
