@@ -14,7 +14,7 @@ import { theme } from './shared/theme/theme'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* enableCssLayer: estilos do MUI vão para @layer mui → Tailwind sempre vence */}
+    {/* enableCssLayer: MUI styles go to @layer mui, so Tailwind always wins */}
     <StyledEngineProvider enableCssLayer>
       <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
       <ThemeProvider theme={theme} defaultMode="dark" disableTransitionOnChange>

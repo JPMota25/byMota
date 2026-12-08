@@ -40,7 +40,7 @@ export interface ErpModule {
 export interface SkillGroup {
   id: string
   title: Localized
-  /** Skills de domínio principal ficam destacadas. */
+  /** Core domain skills are highlighted. */
   core: string[]
   other: string[]
 }

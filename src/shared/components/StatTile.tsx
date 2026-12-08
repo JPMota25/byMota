@@ -8,7 +8,7 @@ interface StatTileProps {
   icon: SvgIconComponent
 }
 
-/** Métrica em destaque (estilo KPI de painel). */
+/** Highlighted metric (dashboard KPI style). */
 export function StatTile({ value, label, icon: Icon }: StatTileProps) {
   return (
     <Card className="flex h-full items-start justify-between gap-3 rounded-xl border border-line bg-surface p-5 shadow-none">

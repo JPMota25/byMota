@@ -15,7 +15,7 @@ export function StatusCard() {
   ]
 
   return (
-    <DashboardCard title={t.dashboard.statusTitle} icon={MonitorHeartOutlined}>
+    <DashboardCard title={t.dashboard.statusTitle} icon={MonitorHeartOutlined} variant="compact">
       <div className="flex items-center gap-2.5 rounded-lg border border-success/30 bg-success/10 px-3 py-2.5">
         <StatusDot />
         <Typography className="text-sm font-medium text-success">{t.dashboard.available}</Typography>

@@ -1,4 +1,4 @@
-/** Indicador de status "online" pulsante. */
+/** Pulsing "online" status indicator. */
 export function StatusDot({ className = '' }: { className?: string }) {
   return (
     <span className={`relative inline-flex size-2.5 ${className}`} aria-hidden>

@@ -7,6 +7,6 @@ export interface Project {
   stack: string[]
   repoUrl?: string
   demoUrl?: string
-  /** true = demo pode ser aberta em iframe dentro do portfólio (o domínio precisa estar no frame-src da CSP em vercel.json). */
+  /** true = the demo can be opened in an iframe inside the portfolio (its domain must be in the CSP frame-src in vercel.json). */
   embeddable: boolean
 }
