@@ -16,7 +16,7 @@ export function StatTile({ value, label, icon: Icon }: StatTileProps) {
         <Typography className="font-mono text-3xl font-medium text-fg">{value}</Typography>
         <Typography className="mt-1 text-sm text-muted">{label}</Typography>
       </div>
-      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-fg/[0.05] text-muted">
         <Icon fontSize="small" />
       </span>
     </Card>

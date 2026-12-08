@@ -21,7 +21,7 @@ export function ProfileCard() {
     <DashboardCard id="overview" title={t.dashboard.profileTitle} icon={PersonOutlined} variant="highlight">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
         {/* TODO: replace with a photo (src="/avatar.webp") */}
-        <Avatar className="size-16 bg-primary/15 font-mono text-xl font-semibold text-primary">{initials}</Avatar>
+        <Avatar className="size-16 bg-fg/[0.06] font-mono text-xl font-semibold text-fg">{initials}</Avatar>
         <div className="min-w-0 flex-1">
           <Typography component="h1" className="text-2xl font-semibold tracking-tight text-fg">
             {profile.name}
