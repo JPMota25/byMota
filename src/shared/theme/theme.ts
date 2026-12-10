@@ -26,7 +26,7 @@ export const theme = createTheme({
       palette: {
         primary: { main: '#8f520c', contrastText: '#fdfcf9' },
         secondary: { main: '#5e574d' },
-        success: { main: '#3d7a2a' },
+        success: { main: '#336b22' },
         warning: { main: '#b4471c' },
         background: { default: '#f5f2ec', paper: '#fdfcf9' },
         divider: 'rgba(28, 25, 21, 0.10)',
