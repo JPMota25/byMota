@@ -1,4 +1,4 @@
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { IconName } from '../../../shared/constants/icons'
 import type { Localized } from '../../../shared/i18n/context'
 
 export interface Profile {
@@ -7,7 +7,6 @@ export interface Profile {
   avatarUrl?: string
   role: Localized
   summary: Localized
-  focus: string[]
   location: Localized
   timezone: string
   languages: Localized
@@ -15,19 +14,26 @@ export interface Profile {
 
 export interface Stat {
   id: string
+  /** Number shown big; a trailing `+` is drawn in the accent color. */
   value: string
   label: Localized
-  icon: SvgIconComponent
 }
+
+export type ArchNodeId = 'turnstile' | 'face' | 'pos' | 'api' | 'microservices' | 'hangfire' | 'rabbitmq' | 'sql'
 
 export interface ArchNode {
-  label: string
+  id: ArchNodeId
+  label: Localized
   detail: Localized
-  icon: SvgIconComponent
+  icon: IconName
+  /** Entry point of the flow: drawn with an accent border. */
+  isEntry?: boolean
 }
 
+export type ArchLayerId = 'devices' | 'services' | 'messaging' | 'data'
+
 export interface ArchLayer {
-  id: string
+  id: ArchLayerId
   title: Localized
   nodes: ArchNode[]
 }
@@ -36,15 +42,16 @@ export interface ErpModule {
   id: string
   name: Localized
   description: Localized
-  icon: SvgIconComponent
+  icon: IconName
 }
 
 export interface SkillGroup {
   id: string
   title: Localized
-  /** Core domain skills are highlighted. */
+  /** Main tools of the group, highlighted. */
   core: string[]
-  other: string[]
+  /** Plain strings are proper names; `{ pt, en }` for words that translate. */
+  other: (string | Localized)[]
 }
 
 export interface Experience {
@@ -61,5 +68,4 @@ export interface Principle {
   id: string
   title: Localized
   description: Localized
-  icon: SvgIconComponent
 }

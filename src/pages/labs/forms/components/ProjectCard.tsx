@@ -1,65 +1,57 @@
 import { useState } from 'react'
-import Button from '@mui/material/Button'
-import Dialog from '@mui/material/Dialog'
-import IconButton from '@mui/material/IconButton'
-import Typography from '@mui/material/Typography'
-import CloseRounded from '@mui/icons-material/CloseRounded'
-import CodeRounded from '@mui/icons-material/CodeRounded'
-import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded'
-import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded'
-import ScienceOutlined from '@mui/icons-material/ScienceOutlined'
+import { ActionButton } from '../../../../shared/components/ActionButton'
 import { ChipList } from '../../../../shared/components/ChipList'
-import { DashboardCard } from '../../../../shared/components/DashboardCard'
+import { Icon } from '../../../../shared/components/Icon'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import type { Project } from '../types'
+import { isSafeUrl } from '../validations'
+import { DemoDialog } from './DemoDialog'
 
+/** Labs project: preview, description, stack and the try / demo / code actions. */
 export function ProjectCard({ project }: { project: Project }) {
   const { t, l } = useLocale()
-  const [open, setOpen] = useState(false)
+  const [isDemoOpen, setIsDemoOpen] = useState(false)
+  const demoUrl = isSafeUrl(project.demoUrl) ? project.demoUrl : undefined
+  const repoUrl = isSafeUrl(project.repoUrl) ? project.repoUrl : undefined
+  const previewUrl = isSafeUrl(project.previewUrl) ? project.previewUrl : undefined
 
   return (
-    <DashboardCard title={project.name} icon={ScienceOutlined}>
-      <Typography className="text-sm text-muted">{l(project.description)}</Typography>
-      <ChipList items={project.stack} tone="muted" isMono className="mt-3" />
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {project.embeddable && project.demoUrl && (
-          <Button variant="contained" disableElevation startIcon={<PlayArrowRounded />} onClick={() => setOpen(true)} className="rounded-lg">
-            {t.labs.tryHere}
-          </Button>
-        )}
-        {project.demoUrl && (
-          <Button component="a" href={project.demoUrl} target="_blank" rel="noopener noreferrer" variant="outlined" startIcon={<OpenInNewRounded />} className="rounded-lg border-line text-fg">
-            {t.labs.demo}
-          </Button>
-        )}
-        {project.repoUrl && (
-          <Button component="a" href={project.repoUrl} target="_blank" rel="noopener noreferrer" variant="outlined" startIcon={<CodeRounded />} className="rounded-lg border-line text-fg">
-            {t.labs.repo}
-          </Button>
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+      <div aria-hidden="true" className="grid h-[168px] place-items-center border-b border-line bg-surface-2 text-muted">
+        {previewUrl ? (
+          <img src={previewUrl} alt="" loading="lazy" className="size-full object-cover" />
+        ) : (
+          <Icon name="flask" size={28} />
         )}
       </div>
 
-      {project.embeddable && project.demoUrl && (
-        <Dialog fullScreen open={open} onClose={() => setOpen(false)}>
-          <div className="flex h-full flex-col bg-bg">
-            <div className="flex h-14 items-center gap-2 border-b border-line px-4">
-              <Typography className="flex-1 font-medium text-fg">{project.name}</Typography>
-              <IconButton aria-label={t.labs.close} onClick={() => setOpen(false)} className="text-muted">
-                <CloseRounded />
-              </IconButton>
-            </div>
-            <iframe
-              title={project.name}
-              src={project.demoUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              sandbox="allow-scripts allow-same-origin allow-forms"
-              className="w-full flex-1 border-0"
-            />
-          </div>
-        </Dialog>
+      <div className="flex flex-1 flex-col gap-2.5 p-6">
+        <h2 className="m-0 text-lg font-semibold leading-[26px]">{project.name}</h2>
+        <p className="text-sm leading-[22px] text-muted">{l(project.description)}</p>
+        <ChipList items={project.stack} tone="muted" size="sm" label={t.labs.stack} className="mt-1.5" />
+
+        <div className="mt-auto flex flex-wrap gap-2 pt-4">
+          {project.embeddable && demoUrl && (
+            <ActionButton onClick={() => setIsDemoOpen(true)} size="md" startIcon="play">
+              {t.labs.tryHere}
+            </ActionButton>
+          )}
+          {demoUrl && (
+            <ActionButton href={demoUrl} size="md" variant="outline" endIcon="arrowUpRight">
+              {t.labs.demo}
+            </ActionButton>
+          )}
+          {repoUrl && (
+            <ActionButton href={repoUrl} size="md" variant="ghost" startIcon="code">
+              {t.labs.repo}
+            </ActionButton>
+          )}
+        </div>
+      </div>
+
+      {project.embeddable && demoUrl && (
+        <DemoDialog project={project} demoUrl={demoUrl} isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
       )}
-    </DashboardCard>
+    </li>
   )
 }

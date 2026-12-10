@@ -1,9 +1,23 @@
-/** Pulsing "online" status indicator. */
-export function StatusDot({ className = '' }: { className?: string }) {
+export type StatusDotSize = 'sm' | 'md'
+
+interface StatusDotProps {
+  /** `sm` 6px (inline badges), `md` 8px (status lines). */
+  size?: StatusDotSize
+  /** Pulses to signal something live; static otherwise. */
+  isLive?: boolean
+}
+
+const sizes: Record<StatusDotSize, string> = {
+  sm: 'size-1.5',
+  md: 'size-2',
+}
+
+/** Green "online" dot; the pulse is skipped with prefers-reduced-motion. */
+export function StatusDot({ size = 'md', isLive = true }: StatusDotProps) {
   return (
-    <span className={`relative inline-flex size-2.5 ${className}`} aria-hidden>
-      <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
-      <span className="relative inline-flex size-2.5 rounded-full bg-success" />
-    </span>
+    <span
+      aria-hidden="true"
+      className={`inline-block shrink-0 rounded-full bg-success ${sizes[size]} ${isLive ? 'motion-safe:animate-pulse-ring' : ''}`}
+    />
   )
 }

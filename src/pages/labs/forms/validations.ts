@@ -12,7 +12,7 @@ export function isSafeUrl(value: string | undefined): value is string {
 
 export function isValidProject(project: Project): boolean {
   const hasText = project.name.trim() !== '' && project.description.pt.trim() !== '' && project.description.en.trim() !== ''
-  const urlsOk = (!project.repoUrl || isSafeUrl(project.repoUrl)) && (!project.demoUrl || isSafeUrl(project.demoUrl))
+  const urlsOk = [project.repoUrl, project.demoUrl, project.previewUrl].every((url) => !url || isSafeUrl(url))
   const embedOk = !project.embeddable || isSafeUrl(project.demoUrl)
   return hasText && urlsOk && embedOk
 }
