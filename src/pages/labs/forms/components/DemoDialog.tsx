@@ -1,4 +1,8 @@
+import Box from '@mui/material/Box'
 import Dialog from '@mui/material/Dialog'
+import IconButton from '@mui/material/IconButton'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { ActionButton } from '../../../../shared/components/ActionButton'
 import { Icon } from '../../../../shared/components/Icon'
 import { useLocale } from '../../../../shared/i18n/useLocale'
@@ -8,12 +12,14 @@ interface DemoDialogProps {
   project: Project
   /** Validated https URL of the demo. */
   demoUrl: string
+  /** Validated https URL of the repository, if any. */
+  repoUrl?: string
   isOpen: boolean
   onClose: () => void
 }
 
 /** Runs a project's demo in a sandboxed iframe. Esc closes and focus returns to the trigger (MUI). */
-export function DemoDialog({ project, demoUrl, isOpen, onClose }: DemoDialogProps) {
+export function DemoDialog({ project, demoUrl, repoUrl, isOpen, onClose }: DemoDialogProps) {
   const { t } = useLocale()
   const titleId = `demo-title-${project.id}`
 
@@ -31,31 +37,36 @@ export function DemoDialog({ project, demoUrl, isOpen, onClose }: DemoDialogProp
         },
       }}
     >
-      <div className="flex min-h-[76px] shrink-0 flex-wrap items-center gap-2 border-b border-line py-3 pl-5 pr-3 md:gap-4 md:pl-6 md:pr-4">
-        <div className="flex min-w-0 flex-1 flex-col">
-          <h2 id={titleId} className="m-0 truncate text-[17px] font-semibold leading-6">
+      <Stack
+        direction="row"
+        className="min-h-[76px] shrink-0 flex-wrap items-center gap-2 border-b border-line py-3 pl-5 pr-3 md:gap-4 md:pl-6 md:pr-4"
+      >
+        <Stack className="min-w-0 flex-1">
+          <Typography component="h2" id={titleId} className="truncate text-[17px] font-semibold leading-6">
             {project.name}
-          </h2>
-          <span className="truncate font-mono text-xs leading-[18px] text-muted">{project.stack.join(' · ')}</span>
-        </div>
-        {project.repoUrl && (
-          <ActionButton href={project.repoUrl} size="md" variant="ghost" startIcon="code">
+          </Typography>
+          <Typography component="span" className="truncate font-mono text-xs leading-[18px] text-muted">
+            {project.stack.join(' · ')}
+          </Typography>
+        </Stack>
+        {repoUrl && (
+          <ActionButton href={repoUrl} size="md" variant="ghost" startIcon="code">
             {t.labs.repo}
           </ActionButton>
         )}
         <ActionButton href={demoUrl} size="md" variant="outline" endIcon="arrowUpRight">
           {t.labs.openNewTab}
         </ActionButton>
-        <button
-          type="button"
+        <IconButton
           aria-label={t.labs.close}
           onClick={onClose}
-          className="grid size-11 cursor-pointer place-items-center rounded-[10px] text-fg hover:bg-surface-2"
+          className="grid size-11 place-items-center rounded-[10px] p-0 text-fg hover:bg-surface-2"
         >
           <Icon name="close" />
-        </button>
-      </div>
-      <iframe
+        </IconButton>
+      </Stack>
+      <Box
+        component="iframe"
         title={project.name}
         src={demoUrl}
         loading="lazy"

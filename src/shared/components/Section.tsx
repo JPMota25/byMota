@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
 
 export type SectionVariant = 'screen' | 'hero' | 'plain' | 'page'
 
@@ -26,8 +28,13 @@ const variants: Record<SectionVariant, string> = {
 /** Page section: side paddings plus the 1216px content column. */
 export function Section({ id, labelledBy, variant = 'screen', children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`scroll-mt-16 px-5 md:px-8 ${variants[variant]}`}>
-      <div className="mx-auto flex w-full max-w-[1216px] flex-1 flex-col">{children}</div>
-    </section>
+    <Box
+      component="section"
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`scroll-mt-16 px-5 md:px-8 ${variants[variant]}`}
+    >
+      <Stack className="mx-auto w-full max-w-[1216px] flex-1">{children}</Stack>
+    </Box>
   )
 }

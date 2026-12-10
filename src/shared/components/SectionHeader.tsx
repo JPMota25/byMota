@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 
 export type SectionHeaderVariant = 'section' | 'page' | 'split'
 
@@ -44,17 +46,22 @@ const variants: Record<
 /** Kicker + title (+ description) that opens a section or a page. */
 export function SectionHeader({ kicker, title, description, titleId, variant = 'section' }: SectionHeaderProps) {
   const style = variants[variant]
-  const Heading = style.heading
 
   return (
-    <div className="reveal">
-      <p className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-primary md:text-xs">{kicker}</p>
-      <div className={style.wrap}>
-        <Heading id={titleId} className={`m-0 font-semibold text-fg ${style.title}`}>
+    <Box className="reveal">
+      <Typography component="p" className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-primary md:text-xs">
+        {kicker}
+      </Typography>
+      <Box className={style.wrap}>
+        <Typography component={style.heading} id={titleId} className={`font-semibold text-fg ${style.title}`}>
           {title}
-        </Heading>
-        {description && <p className={`text-muted ${style.description}`}>{description}</p>}
-      </div>
-    </div>
+        </Typography>
+        {description && (
+          <Typography component="p" className={`text-muted ${style.description}`}>
+            {description}
+          </Typography>
+        )}
+      </Box>
+    </Box>
   )
 }

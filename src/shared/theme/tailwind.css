@@ -42,7 +42,10 @@
       scroll-behavior: auto;
     }
   }
+}
 
+/* Above the mui layer: ButtonBase resets `outline`, which would hide the focus ring */
+@layer components {
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--color-primary);

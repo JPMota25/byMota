@@ -1,3 +1,4 @@
+import Link from '@mui/material/Link'
 import type { IconName } from '../../constants/icons'
 import { Icon } from '../Icon'
 
@@ -13,7 +14,7 @@ export function SocialIconButton({ href, label, icon }: SocialIconButtonProps) {
   if (!href) return null
 
   return (
-    <a
+    <Link
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -21,6 +22,6 @@ export function SocialIconButton({ href, label, icon }: SocialIconButtonProps) {
       className="grid size-10 place-items-center rounded-[10px] text-fg transition-colors duration-150 hover:bg-surface-2"
     >
       <Icon name={icon} />
-    </a>
+    </Link>
   )
 }

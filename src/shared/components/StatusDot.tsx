@@ -1,3 +1,5 @@
+import Box from '@mui/material/Box'
+
 export type StatusDotSize = 'sm' | 'md'
 
 interface StatusDotProps {
@@ -15,7 +17,8 @@ const sizes: Record<StatusDotSize, string> = {
 /** Green "online" dot; the pulse is skipped with prefers-reduced-motion. */
 export function StatusDot({ size = 'md', isLive = true }: StatusDotProps) {
   return (
-    <span
+    <Box
+      component="span"
       aria-hidden="true"
       className={`inline-block shrink-0 rounded-full bg-success ${sizes[size]} ${isLive ? 'motion-safe:animate-pulse-ring' : ''}`}
     />

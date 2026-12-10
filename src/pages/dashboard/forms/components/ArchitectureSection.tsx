@@ -1,3 +1,5 @@
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 import { sections } from '../../../../router/routes'
 import { Section } from '../../../../shared/components/Section'
 import { SectionHeader } from '../../../../shared/components/SectionHeader'
@@ -19,16 +21,18 @@ export function ArchitectureSection() {
         description={t.dashboard.architectureText}
       />
 
-      <div className="reveal arch-timeline mt-7 overflow-x-auto rounded-2xl border border-line bg-surface p-[15px] md:mt-12 xl:p-[31px]">
-        <div className="hidden xl:block">
+      <Box className="reveal arch-timeline mt-7 overflow-x-auto rounded-2xl border border-line bg-surface p-[15px] md:mt-12 xl:p-[31px]">
+        <Box className="hidden xl:block">
           <ArchitectureDiagram />
-        </div>
-        <div className="xl:hidden">
+        </Box>
+        <Box className="xl:hidden">
           <ArchitectureStack />
-        </div>
-      </div>
+        </Box>
+      </Box>
 
-      <p className="reveal mt-4 max-w-[760px] text-sm leading-[22px] text-muted md:mt-5">{t.dashboard.architectureNote}</p>
+      <Typography component="p" className="reveal mt-4 max-w-[760px] text-sm leading-[22px] text-muted md:mt-5">
+        {t.dashboard.architectureNote}
+      </Typography>
     </Section>
   )
 }

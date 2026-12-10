@@ -1,7 +1,14 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import Box from '@mui/material/Box'
+import ButtonBase from '@mui/material/ButtonBase'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { ChipList } from '../../../../shared/components/ChipList'
 import { useLocale } from '../../../../shared/i18n/useLocale'
 import { skillGroups } from '../data'
+
+const rowLabelClass =
+  'font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted md:w-[120px] md:shrink-0'
 
 /** Stack grouped by area: pill tabs and a panel with core and secondary tools. */
 export function StackTabs() {
@@ -22,21 +29,16 @@ export function StackTabs() {
   }
 
   return (
-    <div>
-      <div
-        role="tablist"
-        aria-label={t.dashboard.stackTitle}
-        className="flex flex-wrap gap-2"
-      >
+    <Box>
+      <Stack direction="row" role="tablist" aria-label={t.dashboard.stackTitle} className="flex-wrap gap-2">
         {skillGroups.map((item, index) => {
           const isSelected = index === selected
           return (
-            <button
+            <ButtonBase
               key={item.id}
-              ref={(element) => {
+              ref={(element: HTMLButtonElement | null) => {
                 tabRefs.current[index] = element
               }}
-              type="button"
               role="tab"
               id={`${baseId}-tab-${item.id}`}
               aria-selected={isSelected}
@@ -44,40 +46,40 @@ export function StackTabs() {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setSelected(index)}
               onKeyDown={handleKeyDown}
-              className={`h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full border px-2 text-sm md:flex-none md:px-4 font-medium transition-colors duration-150 md:h-10 ${
+              className={`h-11 flex-1 whitespace-nowrap rounded-full border px-2 text-sm font-medium transition-colors duration-150 md:h-10 md:flex-none md:px-4 ${
                 isSelected ? 'border-line-strong bg-surface-2 text-fg' : 'border-line text-muted hover:text-fg'
               }`}
             >
               {l(item.title)}
-            </button>
+            </ButtonBase>
           )
         })}
-      </div>
+      </Stack>
 
-      <div
+      <Stack
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${group.id}`}
-        className="mt-4 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:mt-6 md:gap-6 md:p-7"
+        className="mt-4 gap-3 rounded-2xl border border-line bg-surface p-5 md:mt-6 md:gap-6 md:p-7"
       >
-        <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:gap-6">
-          <span className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted md:w-[120px] md:shrink-0">
+        <Stack className="gap-3 md:flex-row md:items-baseline md:gap-6">
+          <Typography component="span" className={rowLabelClass}>
             {t.dashboard.stackCore}
-          </span>
+          </Typography>
           <ChipList items={group.core} tone="primary" label={t.dashboard.stackCore} />
-        </div>
-        <div className="my-2 h-px bg-line md:my-0" />
-        <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:gap-6">
-          <span className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted md:w-[120px] md:shrink-0">
+        </Stack>
+        <Box className="my-2 h-px bg-line md:my-0" />
+        <Stack className="gap-3 md:flex-row md:items-baseline md:gap-6">
+          <Typography component="span" className={rowLabelClass}>
             {t.dashboard.stackOther}
-          </span>
+          </Typography>
           <ChipList
             items={group.other.map((item) => (typeof item === 'string' ? item : l(item)))}
             tone="outline"
             label={t.dashboard.stackOther}
           />
-        </div>
-      </div>
-    </div>
+        </Stack>
+      </Stack>
+    </Box>
   )
 }

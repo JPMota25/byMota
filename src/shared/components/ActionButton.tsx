@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Link, type To } from 'react-router'
+import ButtonBase from '@mui/material/ButtonBase'
+import { Link as RouterLink, type To } from 'react-router'
 import type { IconName } from '../constants/icons'
 import { Icon } from './Icon'
 
@@ -51,8 +52,8 @@ const sizes: Record<ActionButtonSize, { root: string; icon: number }> = {
 }
 
 /**
- * Button-styled action. Renders an `<a>` (new tab with noopener by default) for `href`,
- * a router `<Link>` for `to`, and a `<button>` for `onClick`.
+ * Button-styled action on MUI ButtonBase. Renders an `<a>` (new tab with noopener by default)
+ * for `href`, a router `<Link>` for `to`, and a `<button>` for `onClick`.
  */
 export function ActionButton({
   variant = 'primary',
@@ -76,21 +77,21 @@ export function ActionButton({
   if (target.href !== undefined) {
     const external = target.isExternal === false ? {} : { target: '_blank', rel: 'noopener noreferrer' }
     return (
-      <a href={target.href} {...external} className={classes}>
+      <ButtonBase href={target.href} {...external} className={classes}>
         {content}
-      </a>
+      </ButtonBase>
     )
   }
   if (target.to !== undefined) {
     return (
-      <Link to={target.to} className={classes}>
+      <ButtonBase component={RouterLink} to={target.to} className={classes}>
         {content}
-      </Link>
+      </ButtonBase>
     )
   }
   return (
-    <button type="button" onClick={target.onClick} className={`cursor-pointer ${classes}`}>
+    <ButtonBase onClick={target.onClick} className={classes}>
       {content}
-    </button>
+    </ButtonBase>
   )
 }

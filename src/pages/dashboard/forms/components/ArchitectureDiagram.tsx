@@ -1,4 +1,7 @@
 import { useId } from 'react'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { Icon } from '../../../../shared/components/Icon'
 import { StatusDot } from '../../../../shared/components/StatusDot'
 import { useLocale } from '../../../../shared/i18n/useLocale'
@@ -49,17 +52,20 @@ export function ArchitectureDiagram() {
   ]
 
   return (
-    <div role="group" aria-label={t.dashboard.architectureAria} className="relative h-[400px] w-[1152px]">
+    <Box role="group" aria-label={t.dashboard.architectureAria} className="relative h-[400px] w-[1152px]">
       {architecture.map((layer, index) => (
-        <div key={layer.id} className={`absolute top-0 h-[400px] w-60 rounded-xl bg-bg ${laneBoxes[index]}`}>
-          <p
+        <Box key={layer.id} className={`absolute top-0 h-[400px] w-60 rounded-xl bg-bg ${laneBoxes[index]}`}>
+          <Typography
+            component="p"
             className={`absolute left-4 top-[22px] w-52 font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted ${laneMotion[index]}`}
           >
-            <span className="text-primary">{String(index + 1).padStart(2, '0')}</span>
+            <Typography component="span" className="text-primary">
+              {String(index + 1).padStart(2, '0')}
+            </Typography>
             {'  '}
             {l(layer.title)}
-          </p>
-        </div>
+          </Typography>
+        </Box>
       ))}
 
       <svg
@@ -89,35 +95,42 @@ export function ArchitectureDiagram() {
 
       {architecture.flatMap((layer, index) =>
         layer.nodes.map((node) => (
-          <div
+          <Stack
+            direction="row"
             key={node.id}
-            className={`absolute flex w-52 items-center gap-3 rounded-[10px] border bg-surface px-3.5 py-3 text-sm leading-5 ${
+            className={`absolute w-52 items-center gap-3 rounded-[10px] border bg-surface px-3.5 py-3 text-sm leading-5 ${
               node.isEntry ? 'border-primary' : 'border-line-strong'
             } ${nodeBoxes[node.id]} ${laneMotion[index]}`}
           >
             <Icon name={node.icon} size={node.id === 'sql' ? 24 : 20} className="text-primary" />
-            <span>
+            <Typography component="span">
               <b className="font-semibold">{l(node.label)}</b>
               <br />
-              <span className="text-[13px] text-muted">{l(node.detail)}</span>
-            </span>
-          </div>
+              <Typography component="span" className="text-[13px] text-muted">
+                {l(node.detail)}
+              </Typography>
+            </Typography>
+          </Stack>
         )),
       )}
 
       {edgeLabels.map(({ text, box }) => (
-        <span
+        <Typography
+          component="span"
           key={box}
           className={`lane-arrows absolute w-[72px] text-center font-mono text-xs leading-4 text-muted ${box}`}
         >
           {text}
-        </span>
+        </Typography>
       ))}
 
-      <p className="lane-1 absolute left-4 top-[362px] flex w-52 items-center gap-2 font-mono text-[11px] leading-4 tracking-[0.04em] text-success">
+      <Typography
+        component="p"
+        className="lane-1 absolute left-4 top-[362px] flex w-52 items-center gap-2 font-mono text-[11px] leading-4 tracking-[0.04em] text-success"
+      >
         <StatusDot size="sm" />
         {t.dashboard.realtime}
-      </p>
-    </div>
+      </Typography>
+    </Box>
   )
 }

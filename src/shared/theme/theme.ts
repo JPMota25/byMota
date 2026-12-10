@@ -40,6 +40,11 @@ export const theme = createTheme({
   },
   shape: { borderRadius: 10 },
   components: {
+    // Text, links and buttons come unstyled: Tailwind classes own their look.
+    // `inherit` keeps Typography from applying a type scale; pass `component` for the tag.
+    MuiTypography: { defaultProps: { variant: 'inherit' } },
+    MuiLink: { defaultProps: { underline: 'none', color: 'inherit' } },
+    MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
     MuiAppBar: { defaultProps: { elevation: 0, color: 'inherit' } },
     MuiChip: { defaultProps: { size: 'small' } },

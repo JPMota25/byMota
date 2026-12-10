@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box'
 import { paths, sections } from '../../../../router/routes'
 import { ActionButton } from '../../../../shared/components/ActionButton'
 import { Section } from '../../../../shared/components/Section'
@@ -16,11 +17,11 @@ export function LabsSection() {
         titleId="labs-section-title"
         description={t.dashboard.labsText}
       />
-      <div className="reveal mt-8 md:mt-10">
+      <Box className="reveal mt-8 md:mt-10">
         <ActionButton href={paths.labs} variant="outline" endIcon="arrowUpRight">
           {t.dashboard.labsCta}
         </ActionButton>
-      </div>
+      </Box>
     </Section>
   )
 }

@@ -1,4 +1,6 @@
 import Avatar from '@mui/material/Avatar'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { sections } from '../../../../router/routes'
 import { useSectionNav } from '../../../../router/useSectionNav'
 import { ActionButton } from '../../../../shared/components/ActionButton'
@@ -22,8 +24,8 @@ export function HeroSection() {
 
   return (
     <Section variant="hero" labelledBy="hero-title">
-      <div className="flex flex-1 flex-col justify-center">
-        <div className="flex items-center gap-3 motion-safe:animate-rise md:gap-3.5">
+      <Stack className="flex-1 justify-center">
+        <Stack direction="row" className="items-center gap-3 motion-safe:animate-rise md:gap-3.5">
           {/* Falls back to the initials when the photo is missing or fails to load */}
           <Avatar
             src={avatarSrc}
@@ -32,46 +34,58 @@ export function HeroSection() {
           >
             {initials}
           </Avatar>
-          <div className="flex flex-col">
-            <span className="text-[15px] font-semibold leading-5 md:text-base md:leading-[22px]">{profile.name}</span>
-            <span className="text-[13px] leading-[18px] text-muted md:text-sm md:leading-5">{l(profile.role)}</span>
-          </div>
-        </div>
+          <Stack>
+            <Typography component="span" className="text-[15px] font-semibold leading-5 md:text-base md:leading-[22px]">
+              {profile.name}
+            </Typography>
+            <Typography component="span" className="text-[13px] leading-[18px] text-muted md:text-sm md:leading-5">
+              {l(profile.role)}
+            </Typography>
+          </Stack>
+        </Stack>
 
-        <h1
+        <Typography
+          component="h1"
           id="hero-title"
-          className="m-0 mt-8 max-w-[1000px] text-[42px] font-semibold leading-[44px] tracking-[-0.045em] motion-safe:animate-rise motion-safe:[animation-delay:.08s] md:mt-10 md:text-[76px] md:leading-[80px]"
+          className="mt-8 max-w-[1000px] text-[42px] font-semibold leading-[44px] tracking-[-0.045em] motion-safe:animate-rise motion-safe:[animation-delay:.08s] md:mt-10 md:text-[76px] md:leading-[80px]"
         >
-          {t.dashboard.heroTitleLead} <span className="text-muted">{t.dashboard.heroTitleTail}</span>
-        </h1>
+          {t.dashboard.heroTitleLead}{' '}
+          <Typography component="span" className="text-muted">
+            {t.dashboard.heroTitleTail}
+          </Typography>
+        </Typography>
 
-        <p className="mt-5 max-w-[680px] text-[17px] leading-[26px] text-muted motion-safe:animate-rise motion-safe:[animation-delay:.16s] md:mt-7 md:text-xl md:leading-8">
+        <Typography
+          component="p"
+          className="mt-5 max-w-[680px] text-[17px] leading-[26px] text-muted motion-safe:animate-rise motion-safe:[animation-delay:.16s] md:mt-7 md:text-xl md:leading-8"
+        >
           {l(profile.summary)}
-        </p>
+        </Typography>
 
-        <div className="mt-8 flex flex-col gap-2.5 motion-safe:animate-rise motion-safe:[animation-delay:.24s] sm:flex-row sm:flex-wrap sm:gap-3 md:mt-10">
+        <Stack className="mt-8 gap-2.5 motion-safe:animate-rise motion-safe:[animation-delay:.24s] sm:flex-row sm:flex-wrap sm:gap-3 md:mt-10">
           <ActionButton onClick={() => goToSection(sections.contact)} size="hero" endIcon="arrowRight">
             {t.dashboard.contactCta}
           </ActionButton>
           <ActionButton onClick={() => goToSection(sections.architecture)} size="hero" variant="outline">
             {t.dashboard.architectureCta}
           </ActionButton>
-        </div>
+        </Stack>
 
-        <ul
+        <Stack
+          component="ul"
           aria-label={t.dashboard.statusLabel}
-          className="m-0 mt-8 flex list-none flex-col gap-2 p-0 font-mono text-[13px] leading-5 text-muted motion-safe:animate-rise motion-safe:[animation-delay:.32s] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-3 md:mt-10"
+          className="m-0 mt-8 list-none gap-2 p-0 font-mono text-[13px] leading-5 text-muted motion-safe:animate-rise motion-safe:[animation-delay:.32s] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-3 md:mt-10"
         >
-          <li className="flex items-center gap-2.5 text-success">
+          <Stack component="li" direction="row" className="items-center gap-2.5 text-success">
             <StatusDot />
             {t.dashboard.available}
-          </li>
-          <li>
+          </Stack>
+          <Typography component="li">
             {l(profile.location)} · {profile.timezone}
-          </li>
-          <li>{l(profile.languages)}</li>
-        </ul>
-      </div>
+          </Typography>
+          <Typography component="li">{l(profile.languages)}</Typography>
+        </Stack>
+      </Stack>
 
       <StatsRow />
     </Section>

@@ -1,3 +1,6 @@
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { Icon } from '../../../../shared/components/Icon'
 import { StatusDot } from '../../../../shared/components/StatusDot'
 import { useLocale } from '../../../../shared/i18n/useLocale'
@@ -27,24 +30,31 @@ function StackNode({ node, isTile }: { node: ArchNode; isTile: boolean }) {
 
   if (isTile) {
     return (
-      <li
-        className={`flex h-20 flex-col items-center justify-center gap-1.5 rounded-[10px] border bg-surface px-1 py-2.5 text-center text-xs font-semibold leading-4 ${border}`}
+      <Stack
+        component="li"
+        className={`h-20 items-center justify-center gap-1.5 rounded-[10px] border bg-surface px-1 py-2.5 text-center text-xs font-semibold leading-4 ${border}`}
       >
         <Icon name={node.icon} size={18} className="text-primary" />
         {l(node.label)}
-      </li>
+      </Stack>
     )
   }
 
   return (
-    <li className={`flex min-h-14 items-center gap-3 rounded-[10px] border bg-surface px-3 py-2 text-sm leading-5 ${border}`}>
+    <Stack
+      component="li"
+      direction="row"
+      className={`min-h-14 items-center gap-3 rounded-[10px] border bg-surface px-3 py-2 text-sm leading-5 ${border}`}
+    >
       <Icon name={node.icon} size={18} className="text-primary" />
-      <span>
+      <Typography component="span">
         <b className="font-semibold">{l(node.label)}</b>
         <br />
-        <span className="text-xs leading-4 text-muted">{l(node.detail)}</span>
-      </span>
-    </li>
+        <Typography component="span" className="text-xs leading-4 text-muted">
+          {l(node.detail)}
+        </Typography>
+      </Typography>
+    </Stack>
   )
 }
 
@@ -53,35 +63,40 @@ export function ArchitectureStack() {
   const { t, l } = useLocale()
 
   return (
-    <div role="group" aria-label={t.dashboard.architectureAria} className="mx-auto flex max-w-xl flex-col">
+    <Stack role="group" aria-label={t.dashboard.architectureAria} className="mx-auto max-w-xl">
       {architecture.map((layer, index) => {
         const layout = laneLayouts[layer.id]
         return (
-          <div key={layer.id} className="flex flex-col">
+          <Stack key={layer.id}>
             {index > 0 && <DownArrow />}
-            <div className="rounded-xl bg-bg p-3">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted">
-                  <span className="text-primary">{String(index + 1).padStart(2, '0')}</span>
+            <Box className="rounded-xl bg-bg p-3">
+              <Stack direction="row" className="mb-3 items-center justify-between gap-2">
+                <Typography component="p" className="font-mono text-[11px] leading-4 uppercase tracking-[0.08em] text-muted">
+                  <Typography component="span" className="text-primary">
+                    {String(index + 1).padStart(2, '0')}
+                  </Typography>
                   {'  '}
                   {l(layer.title)}
-                </p>
+                </Typography>
                 {index === 0 && (
-                  <span className="flex items-center gap-1.5 font-mono text-[11px] leading-4 text-success">
+                  <Typography
+                    component="span"
+                    className="flex items-center gap-1.5 font-mono text-[11px] leading-4 text-success"
+                  >
                     <StatusDot size="sm" />
                     24/7
-                  </span>
+                  </Typography>
                 )}
-              </div>
-              <ul className={`m-0 list-none p-0 ${layout.list}`}>
+              </Stack>
+              <Box component="ul" className={`m-0 list-none p-0 ${layout.list}`}>
                 {layer.nodes.map((node) => (
                   <StackNode key={node.id} node={node} isTile={layout.isTile} />
                 ))}
-              </ul>
-            </div>
-          </div>
+              </Box>
+            </Box>
+          </Stack>
         )
       })}
-    </div>
+    </Stack>
   )
 }

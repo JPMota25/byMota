@@ -1,4 +1,6 @@
-export type ChipTone = 'primary' | 'outline' | 'muted'
+import Stack from '@mui/material/Stack'
+
+export type ChipTone ='primary' | 'outline' | 'muted'
 export type ChipSize = 'sm' | 'md'
 
 export type ChipListItem = string | { label: string; tone?: ChipTone }
@@ -29,19 +31,26 @@ const sizes: Record<ChipSize, string> = {
 /** Wrapping row of mono tags (skills, stack, technologies). */
 export function ChipList({ items, tone = 'outline', size = 'md', label, className = '' }: ChipListProps) {
   return (
-    <ul aria-label={label} className={`m-0 flex list-none flex-wrap gap-2 p-0 ${className}`}>
+    <Stack
+      component="ul"
+      direction="row"
+      aria-label={label}
+      className={`m-0 list-none flex-wrap gap-2 p-0 ${className}`}
+    >
       {items.map((item) => {
         const { label: text, tone: itemTone = tone } = typeof item === 'string' ? { label: item } : item
         return (
-          <li
+          <Stack
+            component="li"
+            direction="row"
             key={text}
             data-tone={itemTone}
-            className={`flex items-center font-mono ${sizes[size]} ${tones[itemTone]}`}
+            className={`items-center font-mono ${sizes[size]} ${tones[itemTone]}`}
           >
             {text}
-          </li>
+          </Stack>
         )
       })}
-    </ul>
+    </Stack>
   )
 }
