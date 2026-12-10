@@ -1,21 +1,22 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router'
+import { Footer } from './Footer'
 import { PageFallback } from './PageFallback'
 import { Topbar } from './Topbar'
 
-/** App shell: fixed top bar + centered page content. */
+/** App shell: sticky top bar, full-width page content (each page lays out its own sections), footer. */
 export function DashboardLayout() {
   return (
-    <div className="min-h-dvh bg-bg text-fg">
+    <div className="flex min-h-dvh flex-col bg-bg font-sans text-base text-fg">
       <Topbar />
 
-      <main className="px-4 pb-10 pt-20 md:px-6">
-        <div className="mx-auto max-w-7xl">
-          <Suspense fallback={<PageFallback />}>
-            <Outlet />
-          </Suspense>
-        </div>
+      <main className="flex flex-1 flex-col">
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
+
+      <Footer />
     </div>
   )
 }

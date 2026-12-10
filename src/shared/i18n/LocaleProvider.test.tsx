@@ -15,7 +15,7 @@ describe('LocaleProvider', () => {
     localStorage.setItem('bymota-locale', 'en')
     const { result } = renderHook(() => useLocale(), { wrapper })
     expect(result.current.locale).toBe('en')
-    expect(result.current.t.topbar.toggleTheme).toBe('Toggle theme')
+    expect(result.current.t.topbar.home).toBe('byMota, home')
   })
 
   it('falls back to Portuguese for a pt browser when nothing is saved', () => {
@@ -37,7 +37,7 @@ describe('LocaleProvider', () => {
 
     act(() => result.current.setLocale('en'))
 
-    expect(result.current.t.topbar.toggleTheme).toBe('Toggle theme')
+    expect(result.current.t.topbar.home).toBe('byMota, home')
     expect(localStorage.getItem('bymota-locale')).toBe('en')
     expect(document.documentElement.lang).toBe('en')
   })

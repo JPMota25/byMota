@@ -1,30 +1,26 @@
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { IconName } from '../../constants/icons'
+import { Icon } from '../Icon'
 
 interface SocialIconButtonProps {
   /** Renders nothing when empty. */
   href: string
   label: string
-  icon: SvgIconComponent
+  icon: IconName
 }
 
 /** Icon link to a social profile, always opened in a new tab. */
-export function SocialIconButton({ href, label, icon: Icon }: SocialIconButtonProps) {
+export function SocialIconButton({ href, label, icon }: SocialIconButtonProps) {
   if (!href) return null
 
   return (
-    <Tooltip title={label}>
-      <IconButton
-        component="a"
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label}
-        className="text-muted hover:text-fg"
-      >
-        <Icon fontSize="small" />
-      </IconButton>
-    </Tooltip>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="grid size-10 place-items-center rounded-[10px] text-fg transition-colors duration-150 hover:bg-surface-2"
+    >
+      <Icon name={icon} />
+    </a>
   )
 }

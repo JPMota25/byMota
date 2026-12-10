@@ -17,7 +17,8 @@ createRoot(document.getElementById('root')!).render(
     {/* enableCssLayer: MUI styles go to @layer mui, so Tailwind always wins */}
     <StyledEngineProvider enableCssLayer>
       <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
-      <ThemeProvider theme={theme} defaultMode="dark" disableTransitionOnChange>
+      {/* storageManager null: dark only, ignore any mode saved by the old theme toggle */}
+      <ThemeProvider theme={theme} defaultMode="dark" storageManager={null} disableTransitionOnChange>
         <CssBaseline />
         <LocaleProvider>
           <RouterProvider router={router} />
