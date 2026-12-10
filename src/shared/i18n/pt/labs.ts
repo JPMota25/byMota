@@ -1,10 +1,15 @@
 export const labs = {
-  title: 'Labs',
-  subtitle: 'Projetos que você pode abrir e usar aqui mesmo.',
+  kicker: 'Labs',
+  title: 'Sistemas para testar no navegador',
+  subtitle: 'Projetos interativos com código aberto: abra a demo, leia o código ou teste aqui mesmo.',
   emptyTitle: 'Em breve',
   emptyText: 'Estou preparando sistemas interativos para você testar direto no navegador.',
+  backHome: 'Voltar ao início',
+  followGithub: 'Acompanhar no GitHub',
+  stack: 'Stack',
   repo: 'Código',
   demo: 'Abrir demo',
+  openNewTab: 'Abrir em nova aba',
   tryHere: 'Testar aqui',
-  close: 'Fechar',
+  close: 'Fechar demo',
 }

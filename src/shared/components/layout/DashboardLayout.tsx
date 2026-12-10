@@ -1,21 +1,23 @@
 import { Suspense } from 'react'
+import Stack from '@mui/material/Stack'
 import { Outlet } from 'react-router'
+import { Footer } from './Footer'
 import { PageFallback } from './PageFallback'
 import { Topbar } from './Topbar'
 
-/** App shell: fixed top bar + centered page content. */
+/** App shell: sticky top bar, full-width page content (each page lays out its own sections), footer. */
 export function DashboardLayout() {
   return (
-    <div className="min-h-dvh bg-bg text-fg">
+    <Stack className="min-h-dvh bg-bg font-sans text-base text-fg">
       <Topbar />
 
-      <main className="px-4 pb-10 pt-20 md:px-6">
-        <div className="mx-auto max-w-7xl">
-          <Suspense fallback={<PageFallback />}>
-            <Outlet />
-          </Suspense>
-        </div>
-      </main>
-    </div>
+      <Stack component="main" className="flex-1">
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
+      </Stack>
+
+      <Footer />
+    </Stack>
   )
 }

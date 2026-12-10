@@ -26,7 +26,7 @@ export const theme = createTheme({
       palette: {
         primary: { main: '#8f520c', contrastText: '#fdfcf9' },
         secondary: { main: '#5e574d' },
-        success: { main: '#3d7a2a' },
+        success: { main: '#336b22' },
         warning: { main: '#b4471c' },
         background: { default: '#f5f2ec', paper: '#fdfcf9' },
         divider: 'rgba(28, 25, 21, 0.10)',
@@ -40,6 +40,11 @@ export const theme = createTheme({
   },
   shape: { borderRadius: 10 },
   components: {
+    // Text, links and buttons come unstyled: Tailwind classes own their look.
+    // `inherit` keeps Typography from applying a type scale; pass `component` for the tag.
+    MuiTypography: { defaultProps: { variant: 'inherit' } },
+    MuiLink: { defaultProps: { underline: 'none', color: 'inherit' } },
+    MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
     MuiAppBar: { defaultProps: { elevation: 0, color: 'inherit' } },
     MuiChip: { defaultProps: { size: 'small' } },

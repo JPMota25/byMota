@@ -9,17 +9,196 @@
 /* MUI sets .dark/.light on <html> (colorSchemeSelector: 'class') */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Tokens that MUI's palette has no slot for ("graphite and amber" v2).
+ * Kept next to the MUI-backed ones below so every color is a Tailwind token.
+ */
+@layer base {
+  :root,
+  .dark {
+    --bm-surface-2: #25221d;
+    --bm-on-primary: #14120f;
+    --bm-primary-soft: rgb(224 164 88 / 0.13);
+    --bm-success-soft: rgb(140 191 114 / 0.14);
+    --bm-line-strong: rgb(237 232 225 / 0.16);
+    --bm-arrow: #7d756a;
+  }
+
+  .light {
+    --bm-surface-2: #ece7de;
+    --bm-on-primary: #fdfcf9;
+    --bm-primary-soft: rgb(143 82 12 / 0.08);
+    --bm-success-soft: rgb(51 107 34 / 0.08);
+    --bm-line-strong: rgb(28 25 21 / 0.18);
+    --bm-arrow: #8a8175;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Above the mui layer: ButtonBase resets `outline`, which would hide the focus ring */
+@layer components {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
 /* Tokens point to MUI CSS vars: a single source of truth for colors */
 @theme inline {
   --color-bg: var(--mui-palette-background-default);
   --color-surface: var(--mui-palette-background-paper);
+  --color-surface-2: var(--bm-surface-2);
   --color-line: var(--mui-palette-divider);
+  --color-line-strong: var(--bm-line-strong);
   --color-fg: var(--mui-palette-text-primary);
   --color-muted: var(--mui-palette-text-secondary);
   --color-primary: var(--mui-palette-primary-main);
+  --color-on-primary: var(--bm-on-primary);
+  --color-primary-soft: var(--bm-primary-soft);
   --color-success: var(--mui-palette-success-main);
+  --color-success-soft: var(--bm-success-soft);
   --color-warning: var(--mui-palette-warning-main);
+  --color-arrow: var(--bm-arrow);
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Motion: hero entrance and the "live" status pulse */
+@theme {
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 var(--color-success-soft);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lane-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Scroll-driven reveals. Browsers without animation-timeline (or with
+ * reduced motion) just show the content.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* The architecture diagram assembles lane by lane as it scrolls in */
+@utility arch-timeline {
+  view-timeline-name: --arch;
+}
+
+@utility lane-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: lane-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry 15% entry 50%;
+    }
+  }
+}
+
+@utility lane-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: lane-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry 30% entry 65%;
+    }
+  }
+}
+
+@utility lane-3 {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: lane-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry 45% entry 80%;
+    }
+  }
+}
+
+@utility lane-4 {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: lane-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry 60% entry 95%;
+    }
+  }
+}
+
+@utility lane-arrows {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: fade-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry 70% entry 100%;
+    }
+  }
 }

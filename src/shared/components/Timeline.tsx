@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
+import Stack from '@mui/material/Stack'
 
 /** Vertical timeline; use `TimelineItem` as children. */
 export function Timeline({ children }: { children: ReactNode }) {
-  return <ol className="relative ml-1.5 border-l border-line">{children}</ol>
+  return (
+    <Stack component="ol" className="m-0 list-none gap-10 p-0">
+      {children}
+    </Stack>
+  )
 }

@@ -1,25 +1,48 @@
-import { Link } from 'react-router'
-import Button from '@mui/material/Button'
+import Box from '@mui/material/Box'
+import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
+import { useLocation } from 'react-router'
 import { paths } from '../../router/routes'
-import { DashboardCard } from '../../shared/components/DashboardCard'
+import { ActionButton } from '../../shared/components/ActionButton'
 import { useLocale } from '../../shared/i18n/useLocale'
 
 export default function NotFoundPage() {
   const { t } = useLocale()
+  const { pathname } = useLocation()
 
   return (
-    <DashboardCard>
-      <div className="flex flex-col items-center py-12 text-center">
-        <Typography className="font-mono text-5xl font-medium text-primary">404</Typography>
-        <Typography component="h1" className="mt-3 text-lg font-semibold text-fg">
+    <Stack
+      component="section"
+      direction="row"
+      aria-labelledby="not-found-title"
+      className="flex-1 items-center px-5 py-24 md:px-8"
+    >
+      <Box className="mx-auto w-full max-w-[1216px]">
+        {/* The request line reads like a server log: GET /path → 404 Not Found */}
+        <Typography component="p" className="break-all font-mono text-[13px] leading-5 text-muted">
+          GET{' '}
+          <Typography component="span" className="text-fg">
+            {pathname}
+          </Typography>{' '}
+          →{' '}
+          <Typography component="span" className="text-primary">
+            {t.notFound.status}
+          </Typography>
+        </Typography>
+        <Typography
+          component="h1"
+          id="not-found-title"
+          className="mt-6 text-[44px] font-semibold leading-[48px] tracking-[-0.045em] md:text-[72px] md:leading-[76px]"
+        >
           {t.notFound.title}
         </Typography>
-        <Typography className="mt-1 text-sm text-muted">{t.notFound.text}</Typography>
-        <Button component={Link} to={paths.dashboard} variant="outlined" className="mt-6 rounded-lg">
+        <Typography component="p" className="mt-5 max-w-[520px] text-[17px] leading-[26px] text-muted md:text-lg md:leading-7">
+          {t.notFound.text}
+        </Typography>
+        <ActionButton to={paths.dashboard} startIcon="arrowLeft" className="mt-10">
           {t.notFound.back}
-        </Button>
-      </div>
-    </DashboardCard>
+        </ActionButton>
+      </Box>
+    </Stack>
   )
 }
