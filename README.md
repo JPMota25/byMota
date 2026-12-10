@@ -30,12 +30,11 @@
 
 ## ✨ Funcionalidades
 
-- 📊 **Layout de dashboard**: página única com topbar fixa e grid de cards responsivo
+- 📄 **Página única em seções**: hero, arquitetura, módulos, trajetória, labs e contato, com topbar fixa e rodapé
 - 🏗️ **Diagrama da arquitetura** do ERP que mantenho (dispositivos → serviços → RabbitMQ/Hangfire → dados)
-- 🧩 Cards de **perfil, status, métricas, módulos do ERP, stack, experiência, princípios e contato**
-- 🌗 **Tema dark/light** com troca instantânea e sem flash ao recarregar
+- 🌑 **Tema escuro** fixo
 - 🇧🇷 🇺🇸 **PT/EN** com troca na topbar e idioma salvo no navegador
-- 📱 **Responsivo**: o grid de cards se reorganiza do celular ao desktop
+- 📱 **Responsivo**: o diagrama e as seções se reorganizam do celular ao desktop
 - 🧪 Página **Labs** com listagem dinâmica de projetos, pronta para demos em iframe
 
 ## 🧰 Stack
@@ -115,9 +114,9 @@ src/
 │   ├── labs/                 # Mesmo padrão: index.tsx + forms/
 │   └── not-found/
 └── shared/
-    ├── components/           # Componentes genéricos (DashboardCard, ChipList, IconList, Timeline...)
-    │   └── layout/           # Shell do app: DashboardLayout e Topbar
-    ├── constants/            # Links pessoais
+    ├── components/           # Componentes genéricos (ActionButton, Section, Icon, ChipList, Timeline...)
+    │   └── layout/           # Shell do app: DashboardLayout, Topbar e Footer
+    ├── constants/            # Links pessoais e ícones (SVG)
     ├── i18n/                 # pt/ e en/ (um arquivo por página), LocaleProvider, useLocale
     └── theme/                # Tema MUI + tailwind.css
 ```
@@ -127,10 +126,10 @@ src/
 ## 🎨 Estilização
 
 - ✅ Toda a estilização usa **classes Tailwind** (`className`). O projeto não usa `sx`, `styled` nem CSS por componente.
-- 🃏 O `DashboardCard` tem variantes tipadas: `default`, `highlight` (card principal da página) e `compact` (cards laterais menores). Use `variant` em vez de classes soltas.
+- 🃏 O `ActionButton` tem variantes tipadas: `primary` (ação principal do bloco), `outline`, `ghost` e `accent`, e tamanhos `md`, `lg`, `xl` e `hero`. Use `variant`/`size` em vez de classes soltas.
 - 📄 O único arquivo CSS é `src/shared/theme/tailwind.css`.
 - 🥇 O MUI injeta seus estilos na camada `@layer mui`, abaixo de `utilities`. Por isso as classes Tailwind **sempre têm prioridade**, sem `!important`.
-- 🎯 As cores do Tailwind apontam para as variáveis CSS do tema MUI, então o dark mode troca os dois juntos:
+- 🎯 As cores do Tailwind apontam para as variáveis CSS do tema MUI, então mudar a paleta atualiza os dois juntos:
 
 | Classe | Origem |
 | --- | --- |
@@ -176,7 +175,7 @@ Para incluir um projeto, adicione um item em `src/pages/labs/forms/data.ts`. Ele
 Boas práticas inspiradas no **OWASP**:
 
 - 🛡️ **Headers** no `vercel.json`: CSP restritiva, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` e COOP
-- 🚫 **Nenhum script inline**: o script que aplica o tema antes do carregamento fica em `public/theme-init.js`, para funcionar com `script-src 'self'`
+- 🚫 **Nenhum script inline**, para funcionar com `script-src 'self'`
 - 🔗 **Links externos** sempre com `rel="noopener noreferrer"`
 - ✔️ **URLs validadas** (apenas `https:`) antes de virarem `href` ou `src` de iframe
 - 📦 **iframes em sandbox**, com `referrerPolicy="no-referrer"`

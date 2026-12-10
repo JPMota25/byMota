@@ -41,8 +41,8 @@ src/
 
 | What | Convention | Example |
 | --- | --- | --- |
-| Component file and component | `PascalCase.tsx`, one exported component per file | `DashboardCard.tsx` |
-| Props type | `<Component>Props` | `DashboardCardProps` |
+| Component file and component | `PascalCase.tsx`, one exported component per file | `ActionButton.tsx` |
+| Props type | `<Component>Props` | `ActionButtonProps` |
 | Hook | `useCamelCase.ts` | `useLocale.ts` |
 | Other modules | `camelCase.ts` | `socialLinks.ts` |
 | Variables and functions | `camelCase` | `getValidProjects` |
